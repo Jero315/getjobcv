@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.6deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(10px) rotate(-0.8deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 5.2s ease-in-out infinite;
+}
+
+.animate-glow-orb {
+  animation: pulseGlow 7s ease-in-out infinite;
+}
+
+.btn-glow-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmerSweep 3.5s infinite;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #a4-sheet, #a4-sheet * { visibility: visible; }
+  #a4-sheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 15mm !important;
+  }
+}
